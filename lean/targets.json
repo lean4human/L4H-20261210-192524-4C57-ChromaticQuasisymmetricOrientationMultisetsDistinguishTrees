@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-192524-4C57-ChromaticQuasisymmetricOrientationMultisetsDistinguishTrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ and $H$ be finite undirected simple trees. For an orientation $D$ of a finite undirected simple tree, let $X_D(\\mathbf{x},t)=\\sum_c t^{\\operatorname{asc}_D(c)}\\prod_{v\\in V(D)}x_{c(v)}$, where $c$ ranges over proper colorings of the underlying tree by positive integers and $\\operatorname{asc}_D(c)$ counts arcs $a\\to b$ with $c(a)<c(b)$. Here a coloring is proper if the endpoints of every edge receive distinct colors. For each tree $T$, let $M(T)$ be the multiset with one entry $X_D(\\mathbf{x},t)$ for each orientation $D$ obtained by choosing a direction for every edge of $T$. Equal functions from different orientations contribute separate copies. Prove that $M(G)=M(H)$ implies $G\\cong H$ as undirected graphs. Equivalently, nonisomorphic finite trees have different multisets.",
+          "title": "Orientation multisets of chromatic quasisymmetric functions distinguish finite trees",
+          "value": "The full multiset of chromatic quasisymmetric functions across all edge orientations recovers the underlying finite tree up to isomorphism."
+        },
+        "zh": {
+          "statement": "设 $G$、$H$ 为有限无向简单树。对有限无向简单树的定向 $D$，令 $X_D(\\mathbf{x},t)=\\sum_c t^{\\operatorname{asc}_D(c)}\\prod_{v\\in V(D)}x_{c(v)}$，其中 $c$ 遍历底层树以正整数为颜色的所有合法染色，$\\operatorname{asc}_D(c)$ 计数满足 $c(a)<c(b)$ 的弧 $a\\to b$。合法染色要求每条边的两个端点颜色不同。对每棵树 $T$，令 $M(T)$ 为如下多重集。对 $T$ 的每条边选定方向所得的每个定向 $D$ 都贡献一次 $X_D(\\mathbf{x},t)$。若不同定向给出相同的函数，每次出现均计入重数。证明若 $M(G)=M(H)$，则 $G$ 与 $H$ 作为无向图同构。等价地，非同构的有限树具有不同的多重集。",
+          "title": "所有定向的染色拟对称函数多重集区分有限树",
+          "value": "保留一棵有限树在所有边定向下得到的染色拟对称函数及其重数，就能在同构意义下恢复这棵树。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Aval",
+          "Karimatou Djenabou",
+          "Peter R. W. McNamara"
+        ],
+        "locator": "§5.4, Question 5.5, p. 613. “Given an undirected tree $G$, construct the multiset $\\{X_{\\vec G}(\\mathbf{x},t)\\}_{\\vec G}$ as $\\vec G$ varies over all orientations of $G$. Do the same for a different undirected tree $H$. Are the multisets for $G$ and $H$ always different?” See also §2.1, Definition 2.1 and equation (2), p. 597.",
+        "path": "README.md",
+        "prior_credit": "TrureTuring's D5.S3.Combinatorics.Graph.Coloring.AvalOrientationMultiset.result at revision 5f1bb01d92f79c036c93b564d2a7931573620ef4 gives a full Lean proof of the affirmative answer to Question 5.5. It matches the function of an outward orientation of the first tree in the second tree's multiset, recovers an outward orientation there from the highest ascent coefficient, and applies reconstruction from the strict rooted-tree coloring coefficients.",
+        "revision": "c1a2f9c0d7428239ffe191978cf17baf1fe9660c",
+        "sha256": "23119000aca5e4fd6441e556e0f7fe879f1bdb321a22a2fe86eea36d0203ba03"
+      },
+      "state": "preparing",
+      "target_digest": "712d2ad90e10054195d1b1c95ffa39893b9e2ab049002104e5e86ed1b9be2a6e"
+    }
+  }
 }
