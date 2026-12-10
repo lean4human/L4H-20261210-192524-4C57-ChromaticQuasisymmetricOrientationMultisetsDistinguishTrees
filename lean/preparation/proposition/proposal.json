@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ and $H$ be finite undirected simple trees.",
+      "id": "finite-trees",
+      "lean_fragment": "  ∀ {V : Type u} {W : Type v} [Fintype V] [Fintype W]\n    (G : SimpleGraph V) (H : SimpleGraph W) (hG : G.IsTree) (hH : H.IsTree)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each orientation $D$ obtained by choosing a direction for every edge of $T$.",
+      "id": "edge-orientations",
+      "lean_fragment": "abbrev AvalQuestion55.Orientation {V : Type u} (G : SimpleGraph V) :=\n  {arcs : V → V → Bool // ∀ a b : V,\n    (G.Adj a b ↔ arcs a b = true ∨ arcs b a = true) ∧\n      (arcs a b = true → arcs b a = false)}\n\ndef AvalQuestion55.Orientation.arc {V : Type u} {G : SimpleGraph V}\n    (D : AvalQuestion55.Orientation G) (a b : V) : Prop :=\n  D.val a b = true",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $c$ ranges over proper colorings of the underlying tree by positive integers and $\\operatorname{asc}_D(c)$ counts arcs $a\\to b$ with $c(a)<c(b)$. Here a coloring is proper if the endpoints of every edge receive distinct colors.",
+      "id": "proper-colorings-and-ascents",
+      "lean_fragment": "noncomputable def AvalQuestion55.fullAscents {V : Type u} [Fintype V]\n    (G : SimpleGraph V) (D : AvalQuestion55.Orientation G) (c : V → ℕ) : ℕ :=\n  (Finset.univ.filter fun p : {p : V × V // AvalQuestion55.Orientation.arc D p.1 p.2} =>\n    c p.val.1 < c p.val.2).card\n\n/-- Definition 2.1 as the cardinal of each full-color monomial fiber. -/\nnoncomputable def AvalQuestion55.paperCoefficients {V : Type u} [Fintype V]\n    {G : SimpleGraph V} (D : AvalQuestion55.Orientation G) (t : ℕ) (m : ℕ →₀ ℕ) : ℕ :=\n  Nat.card {c : V → ℕ // ((∀ ⦃a b⦄, G.Adj a b → c a ≠ c b) ∧\n    AvalQuestion55.fullAscents G D c = t) ∧ AvalQuestion55.fullProfile c = ⇑m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each orientation $D$, the coefficient of $t^k\\prod_i x_i^{m_i}$ counts proper colorings with $k$ ascents and exponent profile $m$.",
+      "id": "full-coefficients",
+      "lean_fragment": "noncomputable def AvalQuestion55.fullProfile {V : Type u} [Fintype V]\n    (c : V → ℕ) (i : ℕ) : ℕ :=\n  (Finset.univ.filter fun a => c a = i).card\n\nnoncomputable def AvalQuestion55.fullAscents {V : Type u} [Fintype V]\n    (G : SimpleGraph V) (D : AvalQuestion55.Orientation G) (c : V → ℕ) : ℕ :=\n  (Finset.univ.filter fun p : {p : V × V // AvalQuestion55.Orientation.arc D p.1 p.2} =>\n    c p.val.1 < c p.val.2).card\n\n/-- Definition 2.1 as the cardinal of each full-color monomial fiber. -/\nnoncomputable def AvalQuestion55.paperCoefficients {V : Type u} [Fintype V]\n    {G : SimpleGraph V} (D : AvalQuestion55.Orientation G) (t : ℕ) (m : ℕ →₀ ℕ) : ℕ :=\n  Nat.card {c : V → ℕ // ((∀ ⦃a b⦄, G.Adj a b → c a ≠ c b) ∧\n    AvalQuestion55.fullAscents G D c = t) ∧ AvalQuestion55.fullProfile c = ⇑m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each tree $T$, let $M(T)$ be the multiset with one entry $X_D(\\mathbf{x},t)$ for each orientation $D$ obtained by choosing a direction for every edge of $T$. Equal functions from different orientations contribute separate copies.",
+      "id": "multiset-multiplicities",
+      "lean_fragment": "noncomputable def AvalQuestion55.paperMultiset {V : Type u} [Fintype V] (G : SimpleGraph V) :\n    Multiset (ℕ → (ℕ →₀ ℕ) → ℕ) :=\n  (Finset.univ : Finset (AvalQuestion55.Orientation G)).val.map\n    (AvalQuestion55.paperCoefficients (G := G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $M(G)=M(H)$ implies $G\\cong H$ as undirected graphs. Equivalently, nonisomorphic finite trees have different multisets.",
+      "id": "isomorphism-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ {V : Type u} {W : Type v} [Fintype V] [Fintype W]\n    (G : SimpleGraph V) (H : SimpleGraph W) (hG : G.IsTree) (hH : H.IsTree)\n    (h : AvalQuestion55.paperMultiset G = AvalQuestion55.paperMultiset H),\n    Nonempty (G ≃g H)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c1a2f9c0d7428239ffe191978cf17baf1fe9660c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement represents each chromatic quasisymmetric function by its full monomial coefficients and expresses the affirmative answer as multiset equality implying an undirected graph isomorphism.",
+      "credit": "Aval, Djenabou, and McNamara posed Question 5.5 in their 2023 article. Definition 2.1 credits Ellzey. The later affirmative proof is recorded in the pinned TrureTuring theorem.",
+      "motivation": "Question 5.5 asks whether the chromatic quasisymmetric functions of all edge orientations, kept with their multiplicities, determine the underlying finite tree.",
+      "statement": "Let $G$ and $H$ be finite undirected simple trees. For an orientation $D$ of a finite undirected simple tree, let $X_D(\\mathbf{x},t)=\\sum_c t^{\\operatorname{asc}_D(c)}\\prod_{v\\in V(D)}x_{c(v)}$, where $c$ ranges over proper colorings of the underlying tree by positive integers and $\\operatorname{asc}_D(c)$ counts arcs $a\\to b$ with $c(a)<c(b)$. Here a coloring is proper if the endpoints of every edge receive distinct colors. For each tree $T$, let $M(T)$ be the multiset with one entry $X_D(\\mathbf{x},t)$ for each orientation $D$ obtained by choosing a direction for every edge of $T$. Equal functions from different orientations contribute separate copies. Prove that $M(G)=M(H)$ implies $G\\cong H$ as undirected graphs. Equivalently, nonisomorphic finite trees have different multisets.",
+      "title": "Orientation multisets of chromatic quasisymmetric functions distinguish finite trees"
+    },
+    "zh": {
+      "contribution": "Lean 以完整的单项式系数表示每个染色拟对称函数，并将肯定答案表述为多重集相等蕴含底层无向图同构。",
+      "credit": "Aval、Djenabou 和 McNamara 在 2023 年原刊提出问题 5.5，定义 2.1 引用 Ellzey。固定版本的 TrureTuring 定理给出后续肯定解答。",
+      "motivation": "问题 5.5 询问，保留一棵有限树所有边定向的染色拟对称函数及其重数，能否在同构意义下恢复这棵无向树。",
+      "statement": "设 $G$、$H$ 为有限无向简单树。对有限无向简单树的定向 $D$，令 $X_D(\\mathbf{x},t)=\\sum_c t^{\\operatorname{asc}_D(c)}\\prod_{v\\in V(D)}x_{c(v)}$，其中 $c$ 遍历底层树以正整数为颜色的所有合法染色，$\\operatorname{asc}_D(c)$ 计数满足 $c(a)<c(b)$ 的弧 $a\\to b$。合法染色要求每条边的两个端点颜色不同。对每棵树 $T$，令 $M(T)$ 为如下多重集。对 $T$ 的每条边选定方向所得的每个定向 $D$ 都贡献一次 $X_D(\\mathbf{x},t)$。若不同定向给出相同的函数，每次出现均计入重数。证明若 $M(G)=M(H)$，则 $G$ 与 $H$ 作为无向图同构。等价地，非同构的有限树具有不同的多重集。",
+      "title": "所有定向的染色拟对称函数多重集区分有限树"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192524-4C57-ChromaticQuasisymmetricOrientationMultisetsDistinguishTrees",
+  "review_scope": {
+    "boundary_cases": "The connectedness convention requires a vertex. The single-vertex tree has one orientation and zero ascents for each of its colorings.",
+    "correspondence": {
+      "conclusion": "The conclusion is existence of an isomorphism of the two underlying undirected simple graphs.",
+      "correspondence": "An actual orientation contributes once, even when its full coefficient function is shared by another orientation. The contrapositive identifies the original question with the frozen implication.",
+      "definitions": "Definition 2.1 and equation (2) on page 597 give the proper-coloring sum by ascents and color exponents. The Lean coefficient model indexes colors starting at zero.",
+      "hypotheses": "Lean takes two finite simple trees, allows different vertex types, and assumes equality of the multisets of full coefficient functions of their orientations.",
+      "reviewer": "site-review-MF1KnI8I7xUugjSYW8FvYuTIi4gfWQrzeqO_90Sb8Sg",
+      "scope": "The target is the full Question 5.5 for all finite trees. The neighboring conjectures concern different invariants and have separate source locations.",
+      "source_statement": "Question 5.5 in Section 5.4 on page 613 asks whether distinct undirected trees always have distinct multisets of all their orientation functions."
+    },
+    "dependencies": "Mathlib supplies finite types, simple graphs, multiset mapping, and graph isomorphisms. The frozen statement defines the orientation and full coloring coefficient functions directly.",
+    "domains": "The vertex types are independent and finite. The graphs are undirected and simple. Colors are positive integers in the article and indexed from zero in Lean.",
+    "nonvacuity": "Every finite tree has proper colorings and orientations. Equality of the multisets occurs when the two inputs are the same tree.",
+    "preparer": "site-publication-c1a2f9c0d7428239ffe191978cf17baf1fe9660c",
+    "reviewer": "site-review-MF1KnI8I7xUugjSYW8FvYuTIi4gfWQrzeqO_90Sb8Sg",
+    "source_sha256": "23119000aca5e4fd6441e556e0f7fe879f1bdb321a22a2fe86eea36d0203ba03",
+    "target_digest": "712d2ad90e10054195d1b1c95ffa39893b9e2ab049002104e5e86ed1b9be2a6e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Christophe Aval",
+      "Karimatou Djenabou",
+      "Peter R. W. McNamara"
+    ],
+    "locator": "§5.4, Question 5.5, p. 613. “Given an undirected tree $G$, construct the multiset $\\{X_{\\vec G}(\\mathbf{x},t)\\}_{\\vec G}$ as $\\vec G$ varies over all orientations of $G$. Do the same for a different undirected tree $H$. Are the multisets for $G$ and $H$ always different?” See also §2.1, Definition 2.1 and equation (2), p. 597.",
+    "path": "README.md",
+    "prior_credit": "TrureTuring's D5.S3.Combinatorics.Graph.Coloring.AvalOrientationMultiset.result at revision 5f1bb01d92f79c036c93b564d2a7931573620ef4 gives a full Lean proof of the affirmative answer to Question 5.5. It matches the function of an outward orientation of the first tree in the second tree's multiset, recovers an outward orientation there from the highest ascent coefficient, and applies reconstruction from the strict rooted-tree coloring coefficients.",
+    "revision": "c1a2f9c0d7428239ffe191978cf17baf1fe9660c",
+    "sha256": "23119000aca5e4fd6441e556e0f7fe879f1bdb321a22a2fe86eea36d0203ba03"
+  },
+  "source_digest": "23119000aca5e4fd6441e556e0f7fe879f1bdb321a22a2fe86eea36d0203ba03",
+  "sources": {
+    "README.md": {
+      "sha256": "23119000aca5e4fd6441e556e0f7fe879f1bdb321a22a2fe86eea36d0203ba03"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\nopen scoped Classical\n\nuniverse u v\n\n/-- An orientation chooses exactly one direction on every edge. -/\nabbrev AvalQuestion55.Orientation {V : Type u} (G : SimpleGraph V) :=\n  {arcs : V → V → Bool // ∀ a b : V,\n    (G.Adj a b ↔ arcs a b = true ∨ arcs b a = true) ∧\n      (arcs a b = true → arcs b a = false)}\n\ndef AvalQuestion55.Orientation.arc {V : Type u} {G : SimpleGraph V}\n    (D : AvalQuestion55.Orientation G) (a b : V) : Prop :=\n  D.val a b = true\n\n/-- Paper colors indexed from zero. -/\nnoncomputable def AvalQuestion55.fullProfile {V : Type u} [Fintype V]\n    (c : V → ℕ) (i : ℕ) : ℕ :=\n  (Finset.univ.filter fun a => c a = i).card\n\nnoncomputable def AvalQuestion55.fullAscents {V : Type u} [Fintype V]\n    (G : SimpleGraph V) (D : AvalQuestion55.Orientation G) (c : V → ℕ) : ℕ :=\n  (Finset.univ.filter fun p : {p : V × V // AvalQuestion55.Orientation.arc D p.1 p.2} =>\n    c p.val.1 < c p.val.2).card\n\n/-- Definition 2.1 as the cardinal of each full-color monomial fiber. -/\nnoncomputable def AvalQuestion55.paperCoefficients {V : Type u} [Fintype V]\n    {G : SimpleGraph V} (D : AvalQuestion55.Orientation G) (t : ℕ) (m : ℕ →₀ ℕ) : ℕ :=\n  Nat.card {c : V → ℕ // ((∀ ⦃a b⦄, G.Adj a b → c a ≠ c b) ∧\n    AvalQuestion55.fullAscents G D c = t) ∧ AvalQuestion55.fullProfile c = ⇑m}\n\n/-- One entry for each actual orientation, even when its function equals another entry. -/\nnoncomputable def AvalQuestion55.paperMultiset {V : Type u} [Fintype V] (G : SimpleGraph V) :\n    Multiset (ℕ → (ℕ →₀ ℕ) → ℕ) :=\n  (Finset.univ : Finset (AvalQuestion55.Orientation G)).val.map\n    (AvalQuestion55.paperCoefficients (G := G))\n\ndef wishpool_target_prop : Prop :=\n  ∀ {V : Type u} {W : Type v} [Fintype V] [Fintype W]\n    (G : SimpleGraph V) (H : SimpleGraph W) (hG : G.IsTree) (hH : H.IsTree)\n    (h : AvalQuestion55.paperMultiset G = AvalQuestion55.paperMultiset H),\n    Nonempty (G ≃g H)\n",
+    "state": "preparing",
+    "target_digest": "712d2ad90e10054195d1b1c95ffa39893b9e2ab049002104e5e86ed1b9be2a6e"
+  },
+  "target_id": "proposition"
+}

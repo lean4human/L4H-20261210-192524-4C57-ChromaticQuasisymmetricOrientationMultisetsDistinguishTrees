@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Connectedness includes a vertex witness. The single-vertex tree is permitted and its set of edges is empty.",
+      "clause": "finite-trees",
+      "conclusion": "The graph isomorphism compares the two underlying simple graphs via a bijection preserving and reflecting adjacency.",
+      "definitions": "SimpleGraph supplies undirected adjacency with symmetry and no loops. IsTree supplies connectedness and acyclicity for each input.",
+      "dependencies": "Mathlib supplies Fintype and SimpleGraph.IsTree. The finite type instances give exactly the finite vertex domains.",
+      "hypotheses": "Both graph instances are trees. The source question asks for arbitrary undirected trees in the finite graph setting of the article.",
+      "nonvacuity": "A singleton is a legitimate vertex set. Equal multisets arise already by using the same finite tree twice.",
+      "quantifiers": "The proposition quantifies independently over two vertex types with Fintype instances and over every simple graph on the respective type.",
+      "scope_and_credit": "Question 5.5 on page 613 is the source of the comparison of arbitrary undirected trees. The authors are Aval, Djenabou, and McNamara.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonedge has both Boolean entries false. In the single-vertex tree every Boolean entry is false and there is one orientation.",
+      "clause": "edge-orientations",
+      "conclusion": "Each admissible table records one complete orientation with a unique choice per edge. Every complete orientation gives such a table.",
+      "definitions": "The Boolean table encodes an arc by the value true. Adjacency is equivalent to an arc in at least one direction, and an arc forces the reverse Boolean to be false.",
+      "dependencies": "The subtype uses the same SimpleGraph adjacency as the final proposition. Subtype equality identifies identical Boolean tables.",
+      "hypotheses": "The graph is simple and undirected. The condition on adjacent pairs applies to every edge and the equivalence also constrains nonadjacent pairs.",
+      "nonvacuity": "A finite vertex ordering provides an orientation by directing every edge from its earlier to its later endpoint.",
+      "quantifiers": "Every ordered pair of vertices is constrained in the orientation subtype. Every member of that subtype is used in the multiset.",
+      "scope_and_credit": "Question 5.5 ranges over all orientations of each tree. Definition 2.1 supplies the invariant for each resulting directed graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no arcs the ascent count is zero. Colors may recur at vertices that are nonadjacent.",
+      "clause": "proper-colorings-and-ascents",
+      "conclusion": "The filter cardinality gives the exponent of the ascent variable for each contributing proper coloring.",
+      "definitions": "A proper coloring separates adjacent vertices. An ascent is an arc whose source color is strictly less than its target color.",
+      "dependencies": "The arc subtype and finite vertex product supply the finite collection of possible ascents. The graph adjacency supplies the separate properness predicate.",
+      "hypotheses": "The paper uses positive integers as colors. Subtracting one gives the Lean natural number indices and preserves strict order and distinctness.",
+      "nonvacuity": "A distinct positive integer can be assigned to each vertex of any finite graph, giving proper colorings for every orientation.",
+      "quantifiers": "A coloring assigns a color to every vertex. The properness predicate ranges over every adjacent pair and the ascent filter ranges over all oriented arcs.",
+      "scope_and_credit": "The strict source-to-target comparison is in Definition 2.1, page 597, which Aval, Djenabou, and McNamara credit to Ellzey.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An impossible degree or profile has a fiber of cardinality zero. On the one-vertex tree there is one coloring for each single color monomial in ascent degree zero.",
+      "clause": "full-coefficients",
+      "conclusion": "The cardinality of the coloring fiber is the coefficient in equation (2). The full function of degree and profile represents the chromatic quasisymmetric function.",
+      "definitions": "The profile counts vertices of each color. Grouping the factors of the product over vertices by color gives the paper monomial with this profile.",
+      "dependencies": "Every color used by a coloring in a fixed fiber belongs to the finite support of its profile. Finiteness of the vertex type then makes this a finite count.",
+      "hypotheses": "Each counted coloring satisfies properness, the exact ascent degree, and pointwise equality with the entire exponent profile.",
+      "nonvacuity": "A coloring realizes its own finitely supported profile because the vertex set is finite, and it contributes to that profile in its ascent degree.",
+      "quantifiers": "For every orientation, the coefficient function is indexed by every natural ascent degree and every finitely supported natural exponent profile.",
+      "scope_and_credit": "The coefficient account is the complete sum in Definition 2.1 and equation (2), including all colors under the zero-based reindexing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tree with no edges supplies one entry for the empty direction assignment. Distinct orientations that give the same function supply multiple entries.",
+      "clause": "multiset-multiplicities",
+      "conclusion": "Equality compares the multiplicity of every full coefficient function in the two collections, as required by the question.",
+      "definitions": "The underlying multiset of the orientation Finset is mapped by paperCoefficients. Multiset.map retains a copy for each preimage under this mapping.",
+      "dependencies": "This construction depends on the edge-direction subtype and full coefficients. The Multiset operation carries the multiplicity through the map.",
+      "hypotheses": "The graph and its vertex type are finite. The underlying Boolean tables and their orientation subtype therefore have finite enumerations.",
+      "nonvacuity": "A finite tree has at least one orientation. In particular the unique orientation of the one-vertex tree contributes its coefficient function.",
+      "quantifiers": "Every actual orientation of each graph occurs once in the finite enumeration. Each element is mapped to its entire coefficient function.",
+      "scope_and_credit": "The repeated entries and the range over all orientations are explicit in the frozen statement and are the multiset specified in Question 5.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes identical trees and single-vertex trees. It introduces no bound on the vertex number and no common-root assumption.",
+      "clause": "isomorphism-implication",
+      "conclusion": "Equality implies graph isomorphism in Lean. Its classical contrapositive says that nonisomorphic trees have different multisets, which is the affirmative answer to Question 5.5.",
+      "definitions": "Nonempty of the graph isomorphism type expresses existence of an adjacency-preserving and adjacency-reflecting bijection.",
+      "dependencies": "The conclusion uses Mathlib graph isomorphism and the equality uses the frozen paperMultiset. The staged source target itself imports Mathlib.",
+      "hypotheses": "The tree assumptions are imposed on both graphs and the full multiset equality is the hypothesis of the implication.",
+      "nonvacuity": "Reflexive multiset equality supplies a hypothesis whenever both graph inputs are the same tree, and graph reflexivity provides the witness in that case.",
+      "quantifiers": "Every pair of finite simple trees is covered, with independent vertex types and no assumption that the vertex sets are identified.",
+      "scope_and_credit": "The journal asks this question in Section 5.4. The separate TrureTuring theorem result gives the affirmative direction at the pinned revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dabb394108462697153461e931ea6b4b60ffbf86a9a84dc40dc9b2e506342b4f",
+  "repository": "lean4human/L4H-20261210-192524-4C57-ChromaticQuasisymmetricOrientationMultisetsDistinguishTrees",
+  "reviewer_operation": "site-review-MF1KnI8I7xUugjSYW8FvYuTIi4gfWQrzeqO_90Sb8Sg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete Question 5.5 was checked against its original printing, Definition 2.1 and equation (2), both submitted translations, and the frozen manuscript and Lean target. The six clauses account for both finite undirected trees, every orientation, proper colorings and ascent direction, every monomial coefficient, all multiplicities, and the isomorphism implication. The finite-vertex and single-vertex cases are included. The authors ask the question in the original source. The pinned TrureTuring declaration is credited as a later affirmative answer.",
+  "source_digest": "23119000aca5e4fd6441e556e0f7fe879f1bdb321a22a2fe86eea36d0203ba03",
+  "target_id": "proposition"
+}
