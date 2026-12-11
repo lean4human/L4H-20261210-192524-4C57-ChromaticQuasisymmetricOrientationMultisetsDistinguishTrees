@@ -24,6 +24,30 @@
           "value": "保留一棵有限树在所有边定向下得到的染色拟对称函数及其重数，就能在同构意义下恢复这棵树。"
         }
       },
+      "review": {
+        "boundary_cases": "The connectedness convention requires a vertex. The single-vertex tree has one orientation and zero ascents for each of its colorings.",
+        "correspondence": {
+          "conclusion": "The conclusion is existence of an isomorphism of the two underlying undirected simple graphs.",
+          "correspondence": "An actual orientation contributes once, even when its full coefficient function is shared by another orientation. The contrapositive identifies the original question with the frozen implication.",
+          "definitions": "Definition 2.1 and equation (2) on page 597 give the proper-coloring sum by ascents and color exponents. The Lean coefficient model indexes colors starting at zero.",
+          "hypotheses": "Lean takes two finite simple trees, allows different vertex types, and assumes equality of the multisets of full coefficient functions of their orientations.",
+          "reviewer": "site-review-MF1KnI8I7xUugjSYW8FvYuTIi4gfWQrzeqO_90Sb8Sg",
+          "scope": "The target is the full Question 5.5 for all finite trees. The neighboring conjectures concern different invariants and have separate source locations.",
+          "source_statement": "Question 5.5 in Section 5.4 on page 613 asks whether distinct undirected trees always have distinct multisets of all their orientation functions."
+        },
+        "dependencies": "Mathlib supplies finite types, simple graphs, multiset mapping, and graph isomorphisms. The frozen statement defines the orientation and full coloring coefficient functions directly.",
+        "domains": "The vertex types are independent and finite. The graphs are undirected and simple. Colors are positive integers in the article and indexed from zero in Lean.",
+        "evidence": {
+          "audit_sha256": "493ff035d1c5cda07be9bcfb6a77115cfb92d11c62de70c1ddd41dd67b42e3cc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dabb394108462697153461e931ea6b4b60ffbf86a9a84dc40dc9b2e506342b4f"
+        },
+        "nonvacuity": "Every finite tree has proper colorings and orientations. Equality of the multisets occurs when the two inputs are the same tree.",
+        "preparer": "site-publication-c1a2f9c0d7428239ffe191978cf17baf1fe9660c",
+        "reviewer": "site-review-MF1KnI8I7xUugjSYW8FvYuTIi4gfWQrzeqO_90Sb8Sg",
+        "source_sha256": "23119000aca5e4fd6441e556e0f7fe879f1bdb321a22a2fe86eea36d0203ba03",
+        "target_digest": "712d2ad90e10054195d1b1c95ffa39893b9e2ab049002104e5e86ed1b9be2a6e"
+      },
       "source": {
         "authors": [
           "Jean-Christophe Aval",
@@ -36,7 +60,7 @@
         "revision": "c1a2f9c0d7428239ffe191978cf17baf1fe9660c",
         "sha256": "23119000aca5e4fd6441e556e0f7fe879f1bdb321a22a2fe86eea36d0203ba03"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "712d2ad90e10054195d1b1c95ffa39893b9e2ab049002104e5e86ed1b9be2a6e"
     }
   }
