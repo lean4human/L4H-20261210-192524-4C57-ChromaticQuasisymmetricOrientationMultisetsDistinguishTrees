@@ -41,7 +41,8 @@ private noncomputable def avalQuestion55OrientationEquiv {V : Type u} (G : Simpl
   left_inv D := by
     apply Subtype.ext
     funext a b
-    simp only [avalQuestion55OfUpstream, avalQuestion55ToUpstream, AvalQuestion55.Orientation.arc, Bool.decide_eq_true]
+    change decide (D.val a b = true) = D.val a b
+    cases h : D.val a b <;> simp [h]
   right_inv D := by
     apply avalQuestion55UpstreamOrientationEq
     funext a b
