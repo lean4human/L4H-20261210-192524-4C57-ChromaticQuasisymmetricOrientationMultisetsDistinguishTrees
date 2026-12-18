@@ -64,7 +64,7 @@ private theorem avalQuestion55PaperMultisetEq {V : Type u} [Fintype V] (G : Simp
   simp only [AvalOrientationMultiset.paperMultiset, AvalQuestion55.paperMultiset, allOrientations,
     Multiset.map_map, Function.comp_def, avalQuestion55PaperCoefficientsOrientationEquiv]
 
-theorem wishpool_solution : wishpool_target_prop.{u, v} := by
+theorem wishpool_solution : wishpool_target_prop := by
   intro V W instV instW G H hG hH h
-  apply D5.S3.Combinatorics.Graph.Coloring.AvalOrientationMultiset.result.{u, v} G H hG hH
+  apply D5.S3.Combinatorics.Graph.Coloring.AvalOrientationMultiset.result G H hG hH
   simpa only [avalQuestion55PaperMultisetEq] using h
